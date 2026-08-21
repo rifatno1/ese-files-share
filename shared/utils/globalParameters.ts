@@ -1,0 +1,13 @@
+export const GP = {
+	MAX_FILE_SIZE: 1024 * 1024 * 1024,
+	MAX_FILE_NAME_LENGTH: 512,
+	MAX_FILE_CONTENT_TYPE_LENGTH: 256,
+	FILE_UPLOAD_URL_AGE: 86400, // 24 hours in seconds
+	BUCKET_CORS_AGE: 3600, // 1 hour in seconds
+	DELETED_FILES_RETENTION_AGE: 7 * 86400, // 7 days in seconds
+	DOWNLOAD_URL_AGE: 7 * 86400, // 7 days in seconds
+	TIME_BUFFER: 10, // 10 seconds buffer
+	DB_AND_BUCKET_NAME: 'ese-files-share',
+	BATCH: '2K23',
+	FILES_PER_PAGE: 25
+}

@@ -1,0 +1,45 @@
+import { GetObjectCommand } from '@aws-sdk/client-s3'
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
+
+const schema = z.strictObject({
+	_id: z.string().refine(id => mongo.ObjectId.isValid(id))
+})
+
+export default defineEventHandler(async event => {
+	const { req, res } = modifyH3(event)
+
+	try {
+		const { data: query, error: validationError } = schema.safeParse(
+			req.getQuery()
+		)
+		if (validationError) {
+			return res.setStatus(400).send({
+				status: 'validation_error',
+				error: validationError.issues
+			})
+		}
+
+		const data = await mongo.dbs.files.findOne(
+			{
+				_id: new mongo.ObjectId(query._id),
+				batch: GP.BATCH
+			},
+			{ projection: { key: 1, originalName: 1 } }
+		)
+		if (!data) return res.send({ status: 'not_found' })
+
+		const command = new GetObjectCommand({
+			Bucket: GP.DB_AND_BUCKET_NAME,
+			Key: data.key,
+			ResponseContentDisposition: `attachment; filename="${data.originalName}"`
+		})
+		const url = await getSignedUrl(s3, command, {
+			expiresIn: GP.DOWNLOAD_URL_AGE
+		})
+
+		return res.send({ status: 'success', url })
+	} catch (e) {
+		console.error(e)
+		return res.sendStatus(500)
+	}
+})

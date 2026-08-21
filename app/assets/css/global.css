@@ -1,0 +1,12 @@
+@import 'tailwindcss';
+
+@layer base {
+	input,
+	button,
+	textarea {
+		@apply disabled:opacity-70 disabled:cursor-not-allowed;
+	}
+	button {
+		@apply cursor-pointer;
+	}
+}
