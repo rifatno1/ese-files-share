@@ -11,6 +11,11 @@ class dbs {
 			.client!.db(GP.DB_AND_BUCKET_NAME)
 			.collection<MongoBatchesType>('batches')
 	}
+	static get admins() {
+		return mongo
+			.client!.db(GP.DB_AND_BUCKET_NAME)
+			.collection<MongoAdminsType>('admins')
+	}
 	static get createdLinks() {
 		return mongo
 			.client!.db(GP.DB_AND_BUCKET_NAME)
