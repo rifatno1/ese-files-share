@@ -20,7 +20,8 @@ export default defineEventHandler(async event => {
 
 		const currentTime = Date.now()
 		const data = await mongo.dbs.createdLinks.findOneAndDelete({
-			_id: new mongo.ObjectId(query._id)
+			_id: new mongo.ObjectId(query._id),
+			batch: GP.BATCH
 		})
 		if (!data) throw new Error('File not found in created links')
 
