@@ -93,7 +93,7 @@
 							</div>
 						</div>
 						<a
-							class="block bg-cyan-400 px-2 rounded border-2 border-cyan-600"
+							class="grid place-items-center h-full bg-cyan-400 px-2 rounded border-2 border-cyan-600"
 							download
 							:href="`/api/download_file?_id=${file._id}`">
 							Download
