@@ -75,8 +75,7 @@
 							<p class="break-all line-clamp-1 bg-white px-2 py-1 rounded mb-1">
 								{{ file.originalName }}
 							</p>
-							<div
-								class="grid grid-cols-[repeat(3,auto)] gap-x-4 justify-between text-sm">
+							<div class="flex gap-x-2 text-sm items-center">
 								<p class="bg-white px-1 rounded">{{ file.mimeType }}</p>
 								<p class="bg-white px-1 rounded">
 									{{ parseDate(file.uploadTS) }}
@@ -84,6 +83,13 @@
 								<p class="bg-white px-1 rounded">
 									{{ convertBytesToReadableSize(file.size) }}
 								</p>
+								<button
+									:disabled="deletingFiles[file._id]"
+									class="bg-red-500 rounded text-white"
+									type="button"
+									@click="() => deleteFile(file.originalName, file._id)">
+									<IconDelete class="h-lh w-[1lh]" />
+								</button>
 							</div>
 						</div>
 						<a
@@ -128,6 +134,7 @@
 		mime_type: { string: 'MIME Type', queryKey: 'mimeType' },
 		upload_ts: { string: 'Upload Time', queryKey: 'uploadTS' }
 	}
+	const deletingFiles = ref<Record<string, true>>({})
 
 	const order = computed<'asc' | 'desc'>(() => {
 		const orderParam = Array.isArray(route.query.order)
@@ -196,6 +203,7 @@
 		key: 'sort_by' | 'order' | 'page',
 		value: string | number
 	) {
+		deletingFiles.value = {}
 		router.push({
 			query: {
 				...route.query,
@@ -205,5 +213,34 @@
 				[key]: value
 			}
 		})
+	}
+
+	async function deleteFile(name: string, _id: string) {
+		if (deletingFiles.value[_id]) return
+		if (!confirm(`Are you sure you want to delete the file "${name}"?`)) return
+		deletingFiles.value[_id] = true
+
+		try {
+			const res: { status: 'success' } = await $fetch('/api/delete_file', {
+				method: 'GET',
+				query: { _id }
+			})
+			if (res.status !== 'success') {
+				throw new Error('Invalid response from server')
+			}
+			setNotification(`File "${name}" was deleted successfully.`)
+
+			if (got.value) {
+				const index = got.value.data.files.findIndex(file => file._id === _id)
+				if (index !== -1) got.value.data.files.splice(index, 1)
+			}
+		} catch {
+			setNotification(
+				`Failed to delete file "${name}". Please try again.`,
+				true
+			)
+		} finally {
+			delete deletingFiles.value[_id]
+		}
 	}
 </script>

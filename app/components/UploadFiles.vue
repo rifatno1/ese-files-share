@@ -119,7 +119,7 @@
 		}
 
 		if (fileObjs.value.find(f => f.failed)) {
-			setNotification('Files Upload Complete with some errors', true)
+			setNotification('Files Upload Completed with some errors', true)
 		} else setNotification('Files Upload Complete')
 		busy.value = false
 	}
