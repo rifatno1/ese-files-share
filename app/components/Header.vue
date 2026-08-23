@@ -55,7 +55,7 @@
 <style scoped>
 	@import 'tailwindcss';
 
-	.router-link-exact-active {
+	nav > a.router-link-exact-active {
 		@apply bg-white;
 	}
 </style>
