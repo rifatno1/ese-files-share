@@ -60,7 +60,7 @@
 				<p class="text-xl font-semibold">No files found</p>
 				<NuxtLink
 					v-if="page === 1"
-					to="/"
+					to="/upload"
 					class="text-cyan-600 hover:text-cyan-800 underline">
 					Upload a file
 				</NuxtLink>

@@ -87,7 +87,7 @@
 			})
 			if (response.status === 'success') {
 				setNotification('Logged in successfully.')
-				await navigateTo(response.type === 'admin' ? '/admin' : '/')
+				await navigateTo(response.type === 'admin' ? '/admin' : '/upload')
 			} else if (response.status === 'invalid_credentials') {
 				setNotification(`Invalid ${key} or password.`, true)
 			}

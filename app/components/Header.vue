@@ -23,7 +23,7 @@
 				</slot>
 				<slot v-else-if="route.meta.auth.type === 'batch'">
 					<NuxtLink
-						to="/"
+						to="/upload"
 						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600">
 						Upload Files
 					</NuxtLink>
@@ -63,8 +63,8 @@
 <script setup lang="ts">
 	const route = useRoute()
 
-	function logout() {
+	async function logout() {
 		deleteAuthCookies()
-		navigateTo('/login')
+		await navigateTo('/login')
 	}
 </script>

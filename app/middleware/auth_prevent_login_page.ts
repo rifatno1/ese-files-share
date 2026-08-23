@@ -1,8 +1,8 @@
-export default defineNuxtRouteMiddleware(async to => {
+export default defineNuxtRouteMiddleware(to => {
 	if (to.meta.auth?.type === 'admin') {
-		return navigateTo('/admin', { redirectCode: 302 })
+		return navigateTo('/admin', { redirectCode: 302, replace: true })
 	}
 	if (to.meta.auth?.type === 'batch') {
-		return navigateTo('/', { redirectCode: 302 })
+		return navigateTo('/upload', { redirectCode: 302, replace: true })
 	}
 })
