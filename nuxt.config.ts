@@ -15,7 +15,6 @@ export default defineNuxtConfig({
 		plugins: [tailwindcss()]
 	},
 	modules: ['@vite-pwa/nuxt'],
-	nitro: { rollupConfig: { external: ['mongodb'] } },
 
 	app: {
 		head: {
