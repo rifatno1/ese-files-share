@@ -13,6 +13,7 @@
 </template>
 
 <script setup lang="ts">
+	definePageMeta({ middleware: ['auth-allow-batch-any'] })
 	useHead({ title: 'Upload - ESE Files' })
 
 	const busy = ref(false)

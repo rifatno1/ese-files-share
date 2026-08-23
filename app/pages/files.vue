@@ -5,7 +5,7 @@
 				<label class="flex items-center gap-x-2">
 					<span>Sort by:</span>
 					<select
-						class="outline-none cursor-pointer bg-cyan-400 px-2 py-1 rounded"
+						class="outline-none bg-cyan-400 px-2 py-1 rounded"
 						:disabled="pending"
 						@change="
 							ev =>
@@ -27,7 +27,7 @@
 				<label class="flex items-center gap-x-2">
 					<span>Order:</span>
 					<select
-						class="outline-none cursor-pointer bg-cyan-400 px-2 py-1 rounded"
+						class="outline-none bg-cyan-400 px-2 py-1 rounded"
 						:disabled="pending"
 						@change="
 							ev =>
@@ -119,8 +119,7 @@
 </template>
 
 <script setup lang="ts">
-	import { parse } from 'node:path'
-
+	definePageMeta({ middleware: ['auth-allow-batch-any'] })
 	useHead({ title: 'Files - ESE Files' })
 
 	const route = useRoute()

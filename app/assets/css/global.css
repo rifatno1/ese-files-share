@@ -3,10 +3,12 @@
 @layer base {
 	input,
 	button,
-	textarea {
+	textarea,
+	select {
 		@apply disabled:opacity-70 disabled:cursor-not-allowed;
 	}
-	button {
+	button,
+	select {
 		@apply cursor-pointer;
 	}
 }

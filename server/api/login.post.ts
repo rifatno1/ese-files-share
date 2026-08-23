@@ -9,7 +9,7 @@ const schema = z.union([
 	z.strictObject({
 		username: z
 			.string()
-			.min(4)
+			.min(8)
 			.max(16)
 			.refine(val => val.startsWith('Admin_')),
 		password: z.string().min(8).max(32),
@@ -54,10 +54,7 @@ async function handleAdminLogin(
 		{ projection: { _id: 1, password: 1, accessKey: 1 } }
 	)
 	if (!gotAdmin || !(await verify(gotAdmin.password, body.password))) {
-		return res.send({
-			status: 'unauthorized',
-			error: 'Invalid username or password'
-		})
+		return res.send({ status: 'invalid_credentials' })
 	}
 
 	await setAuthCookies(event, {
@@ -68,7 +65,7 @@ async function handleAdminLogin(
 		type: 'admin',
 		access: 'admin'
 	})
-	return res.send({ status: 'success' })
+	return res.send({ status: 'success', type: 'admin' })
 }
 
 async function handleBatchLogin(
@@ -81,10 +78,7 @@ async function handleBatchLogin(
 		{ projection: { _id: 1, password: 1, accessKey: 1 } }
 	)
 	if (!gotBatch || !(await verify(gotBatch.password, body.password))) {
-		return res.send({
-			status: 'unauthorized',
-			error: 'Invalid batch or password'
-		})
+		return res.send({ status: 'invalid_credentials' })
 	}
 
 	await setAuthCookies(event, {
@@ -95,5 +89,5 @@ async function handleBatchLogin(
 		type: 'batch',
 		access: 'user'
 	})
-	return res.send({ status: 'success' })
+	return res.send({ status: 'success', type: 'batch' })
 }
