@@ -15,6 +15,7 @@ export default defineNuxtConfig({
 		plugins: [tailwindcss()]
 	},
 	modules: ['@vite-pwa/nuxt'],
+	nitro: { rollupConfig: { external: ['mongodb'] } },
 
 	app: {
 		head: {
@@ -95,6 +96,7 @@ export default defineNuxtConfig({
 		manifest: {
 			name: title,
 			short_name: title,
+			description: description,
 			theme_color: '#22d3ee',
 			background_color: '#ffffff',
 			display: 'standalone',
