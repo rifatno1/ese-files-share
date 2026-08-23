@@ -1,3 +1,5 @@
+import { CopyObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3'
+
 const schema = z.strictObject({
 	_id: z.string().refine(id => mongo.ObjectId.isValid(id))
 })
@@ -25,6 +27,21 @@ export default defineEventHandler(async event => {
 			batch: authData.batch
 		})
 		if (!data) return res.send({ status: 'success' })
+
+		await s3.send(
+			new CopyObjectCommand({
+				Bucket: GP.DB_AND_BUCKET_NAME,
+				CopySource: `${GP.DB_AND_BUCKET_NAME}/${data.key.split('/').map(encodeURIComponent).join('/')}`,
+				Key: `recycle_bin/${data.key}`
+			})
+		)
+
+		await s3.send(
+			new DeleteObjectCommand({
+				Bucket: GP.DB_AND_BUCKET_NAME,
+				Key: data.key
+			})
+		)
 
 		await mongo.dbs.recycleBin.insertOne({
 			...data,
