@@ -52,6 +52,14 @@
 	</header>
 </template>
 
+<style scoped>
+	@import 'tailwindcss';
+
+	.router-link-exact-active {
+		@apply bg-white;
+	}
+</style>
+
 <script setup lang="ts">
 	const route = useRoute()
 

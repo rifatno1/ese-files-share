@@ -11,6 +11,10 @@ export default defineEventHandler(async event => {
 	const { req, res } = modifyH3(event)
 
 	try {
+		const authData = await auth(event)
+		if (!authData) return res.sendStatus(401)
+		if (authData.type !== 'batch') return res.sendStatus(403)
+
 		const { data: body, error: validationError } = schema.safeParse(
 			await req.parseBody()
 		)
@@ -21,7 +25,7 @@ export default defineEventHandler(async event => {
 			})
 		}
 
-		const key = `${GP.BATCH}/${randomUUID()}`
+		const key = `${authData.batch}/${randomUUID()}`
 		const { url, fields } = await createPresignedPost(s3, {
 			Bucket: GP.DB_AND_BUCKET_NAME,
 			Key: key,
@@ -39,7 +43,7 @@ export default defineEventHandler(async event => {
 		await mongo.dbs.createdLinks.insertOne({
 			_id,
 			key,
-			batch: GP.BATCH,
+			batch: authData.batch,
 			originalName: body.filename,
 			mimeType: body.contentType,
 			size: body.fileSize,

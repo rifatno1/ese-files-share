@@ -9,6 +9,10 @@ export default defineEventHandler(async event => {
 	const { req, res } = modifyH3(event)
 
 	try {
+		const authData = await auth(event)
+		if (!authData) return res.sendStatus(401)
+		if (authData.type !== 'batch') return res.sendStatus(403)
+
 		const { data: query, error: validationError } = schema.safeParse(
 			req.getQuery()
 		)
@@ -22,11 +26,11 @@ export default defineEventHandler(async event => {
 		const data = await mongo.dbs.files.findOne(
 			{
 				_id: new mongo.ObjectId(query._id),
-				batch: GP.BATCH
+				batch: authData.batch
 			},
 			{ projection: { key: 1, originalName: 1 } }
 		)
-		if (!data) return res.send({ status: 'not_found' })
+		if (!data) return res.sendStatus(404)
 
 		const command = new GetObjectCommand({
 			Bucket: GP.DB_AND_BUCKET_NAME,
@@ -37,7 +41,7 @@ export default defineEventHandler(async event => {
 			expiresIn: GP.DOWNLOAD_URL_AGE
 		})
 
-		return res.send({ status: 'success', url })
+		return res.redirect(url)
 	} catch (e) {
 		console.error(e)
 		return res.sendStatus(500)

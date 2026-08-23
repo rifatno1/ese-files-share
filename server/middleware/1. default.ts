@@ -1,6 +1,7 @@
 export default defineEventHandler(async ev => {
-	if (ev.method === 'GET' && ev.path !== '/' && ev.path.endsWith('/'))
-		return sendRedirect(ev, ev.path.slice(0, -1), 301)
+	if (ev.method === 'GET' && ev.path !== '/' && ev.path.endsWith('/')) {
+		return sendRedirect(ev, ev.path.slice(0, -1), 308)
+	}
 
 	const url = getRequestURL(ev)
 

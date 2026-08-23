@@ -7,7 +7,7 @@
 			<div class="m-2 overflow-hidden rounded-xl self-center">
 				<img src="/logo/logo-512.png" alt="Website Logo" draggable="false" />
 			</div>
-			<div class="bg-cyan-100 grid items-center">
+			<div class="bg-cyan-300 grid items-center">
 				<div class="grid gap-4 p-4">
 					<h3
 						class="text-2xl border-b-2 px-2 font-semibold justify-self-center">
@@ -50,7 +50,7 @@
 					<button
 						:disabled="busy"
 						type="submit"
-						class="bg-cyan-400 justify-self-center px-4 py-1 rounded-lg border-2 border-cyan-600">
+						class="bg-white justify-self-center px-4 py-1 rounded-lg border-2 border-cyan-600">
 						Login
 					</button>
 				</div>

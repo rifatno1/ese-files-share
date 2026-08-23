@@ -8,6 +8,10 @@ export default defineEventHandler(async event => {
 	const { req, res } = modifyH3(event)
 
 	try {
+		const authData = await auth(event)
+		if (!authData) return res.sendStatus(401)
+		if (authData.type !== 'batch') return res.sendStatus(403)
+
 		const { data: query, error: validationError } = schema.safeParse(
 			req.getQuery()
 		)
@@ -21,7 +25,7 @@ export default defineEventHandler(async event => {
 		const currentTime = Date.now()
 		const data = await mongo.dbs.createdLinks.findOneAndDelete({
 			_id: new mongo.ObjectId(query._id),
-			batch: GP.BATCH
+			batch: authData.batch
 		})
 		if (!data) throw new Error('File not found in created links')
 
@@ -42,7 +46,7 @@ export default defineEventHandler(async event => {
 		await mongo.dbs.files.insertOne({
 			_id: new mongo.ObjectId(),
 			key: data.key,
-			batch: GP.BATCH,
+			batch: authData.batch,
 			originalName: data.originalName,
 			mimeType: data.mimeType,
 			size: data.size,

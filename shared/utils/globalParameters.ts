@@ -8,7 +8,6 @@ export const GP = {
 	DOWNLOAD_URL_AGE: 7 * 86400, // 7 days in seconds
 	TIME_BUFFER: 10, // 10 seconds buffer
 	DB_AND_BUCKET_NAME: 'ese-files-share',
-	BATCH: '2K23',
 	FILES_PER_PAGE: 25,
 	COOKIE_MAX_AGE: 86400 * 30, // 30 days in seconds
 	MAX_TOKEN_AGE: 120 // 2 minutes in seconds

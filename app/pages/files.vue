@@ -86,14 +86,12 @@
 								</p>
 							</div>
 						</div>
-						<button
-							class="bg-cyan-400 px-2 rounded border-2 border-cyan-600"
-							:class="failedIds[file._id] ? 'bg-red-400 border-red-600' : ''"
-							type="button"
-							@click="() => download(file._id)"
-							:disabled="downloadingIds[file._id]">
-							{{ downloadingIds[file._id] ? 'Starting...' : 'Download' }}
-						</button>
+						<a
+							class="block bg-cyan-400 px-2 rounded border-2 border-cyan-600"
+							download
+							:href="`/api/download_file?_id=${file._id}`">
+							Download
+						</a>
 					</div>
 				</div>
 			</div>
@@ -124,8 +122,6 @@
 
 	const route = useRoute()
 	const router = useRouter()
-	const downloadingIds = ref<Record<string, true>>({})
-	const failedIds = ref<Record<string, true>>({})
 	const sortByOptions = {
 		name: { string: 'Name', queryKey: 'originalName' },
 		size: { string: 'Size', queryKey: 'size' },
@@ -200,8 +196,6 @@
 		key: 'sort_by' | 'order' | 'page',
 		value: string | number
 	) {
-		downloadingIds.value = {}
-		failedIds.value = {}
 		router.push({
 			query: {
 				...route.query,
@@ -211,44 +205,5 @@
 				[key]: value
 			}
 		})
-	}
-
-	async function download(_id: string) {
-		try {
-			if (downloadingIds.value[_id]) return
-			downloadingIds.value[_id] = true
-			delete failedIds.value[_id]
-
-			const resp: { status: 'success'; url: string } | { status: 'not_found' } =
-				await $fetch('/api/download_file', {
-					query: { _id },
-					responseType: 'json'
-				})
-
-			switch (resp.status) {
-				case 'success':
-					const element = globalThis.window.document.createElement('a')
-					element.href = resp.url
-					element.download = ''
-					globalThis.window.document.body.appendChild(element)
-					element.click()
-					element.remove()
-					break
-				case 'not_found':
-					failedIds.value[_id] = true
-					setNotification('The file you requested was not found.', true)
-					break
-				default:
-					throw new Error('Unexpected response from server')
-			}
-		} catch {
-			failedIds.value[_id] = true
-			setNotification(
-				'An error occurred while trying to download the file.',
-				true
-			)
-		} finally {
-			delete downloadingIds.value[_id]
-		}
 	}
 </script>

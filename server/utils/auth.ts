@@ -129,7 +129,7 @@ export default async function (
 		}
 
 		if (obj.type === 'batch') {
-			const gotBatch = await mongo.dbs.admins.findOne(
+			const gotBatch = await mongo.dbs.batches.findOne(
 				{
 					_id: obj._id,
 					accessKey: obj.accessKey,
