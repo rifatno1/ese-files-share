@@ -1,29 +1,32 @@
 {
-  "name": "ese-files",
-  "type": "module",
-  "private": true,
-  "scripts": {
-    "build": "nuxt build",
-    "dev": "nuxt dev",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
-  },
-  "dependencies": {
-    "@aws-sdk/client-s3": "^3.1116.0",
-    "@aws-sdk/s3-presigned-post": "^3.1116.0",
-    "@aws-sdk/s3-request-presigner": "^3.1116.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/cookie-signature": "^1.1.2",
-    "@types/node": "^26.2.0",
-    "@vite-pwa/nuxt": "^1.1.1",
-    "argon2": "^0.45.1",
-    "cookie-signature": "^1.2.2",
-    "mongodb": "^6.21.0",
-    "nuxt": "^4.5.2",
-    "tailwindcss": "^4.3.3",
-    "vue": "^3.5.41",
-    "vue-router": "^5.2.0",
-    "zod": "^4.4.3"
-  }
+	"name": "ese-files",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"build": "nuxt build",
+		"dev": "nuxt dev",
+		"generate": "nuxt generate",
+		"preview": "nuxt preview",
+		"postinstall": "nuxt prepare",
+		"types": "nuxt typecheck"
+	},
+	"dependencies": {
+		"@aws-sdk/client-s3": "^3.1116.0",
+		"@aws-sdk/s3-presigned-post": "^3.1116.0",
+		"@aws-sdk/s3-request-presigner": "^3.1116.0",
+		"@tailwindcss/vite": "^4.3.3",
+		"@types/cookie-signature": "^1.1.2",
+		"@types/node": "^26.2.0",
+		"@vite-pwa/nuxt": "^1.1.1",
+		"argon2": "^0.45.1",
+		"cookie-signature": "^1.2.2",
+		"mongodb": "^6.21.0",
+		"nuxt": "^4.5.2",
+		"tailwindcss": "^4.3.3",
+		"typescript": "^6.0.3",
+		"vue": "^3.5.41",
+		"vue-router": "^5.2.0",
+		"vue-tsc": "^3.3.11",
+		"zod": "^4.4.3"
+	}
 }

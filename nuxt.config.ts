@@ -8,6 +8,7 @@ const description =
 export default defineNuxtConfig({
 	compatibilityDate: '2025-07-15',
 	devtools: { enabled: false },
+	typescript: { strict: true },
 	css: ['~/assets/css/global.css'],
 	router: { options: { sensitive: true } },
 	vite: {
