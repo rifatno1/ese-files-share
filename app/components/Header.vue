@@ -9,7 +9,7 @@
 					ESE Files
 				</NuxtLink>
 			</h1>
-			<nav class="flex gap-4 max-[550px]:gap-2">
+			<nav class="flex gap-4 max-[400px]:gap-2">
 				<slot
 					v-if="
 						route.meta.auth?.type !== 'admin' &&
@@ -17,38 +17,39 @@
 					">
 					<NuxtLink
 						to="/login"
-						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600">
-						Login
+						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600 flex items-center gap-1">
+						<span><IconLogin class="h-lh aspect-square" /></span>
+						<span class="max-[550px]:hidden">Login</span>
 					</NuxtLink>
 				</slot>
 				<slot v-else-if="route.meta.auth.type === 'batch'">
 					<NuxtLink
 						to="/upload"
-						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600">
-						<p>
-							<span>Upload</span> <span class="max-[450px]:hidden">Files</span>
-						</p>
+						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600 flex items-center gap-1">
+						<span><IconUpload class="h-lh aspect-square" /></span>
+						<span class="max-[550px]:hidden">Upload Files</span>
 					</NuxtLink>
 					<NuxtLink
 						to="/files"
-						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600">
-						<p>
-							<span>Browse</span> <span class="max-[450px]:hidden">Files</span>
-						</p>
+						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600 flex items-center gap-1">
+						<span><IconFolder class="h-lh aspect-square" /></span>
+						<span class="max-[550px]:hidden">Browse Files</span>
 					</NuxtLink>
 					<button
+						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600 flex items-center gap-1"
 						type="button"
-						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600"
 						@click="logout">
-						Logout
+						<span><IconLogout class="h-lh aspect-square" /></span>
+						<span class="max-[550px]:hidden">Logout</span>
 					</button>
 				</slot>
 				<slot v-else>
 					<button
+						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600 flex items-center gap-1"
 						type="button"
-						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600"
 						@click="logout">
-						Logout
+						<span><IconLogout class="h-lh aspect-square" /></span>
+						<span class="max-[550px]:hidden">Logout</span>
 					</button>
 				</slot>
 			</nav>

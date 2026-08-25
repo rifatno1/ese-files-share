@@ -14,7 +14,8 @@
 						class="text-2xl border-b-2 px-2 font-semibold justify-self-center">
 						Login
 					</h3>
-					<div class="grid grid-cols-[auto_1fr] gap-2 items-center">
+					<div
+						class="grid grid-cols-[auto_1fr] gap-2 items-center max-[400px]:grid-cols-none">
 						<label for="batch">{{ isAdmin ? 'Username:' : 'Batch:' }}</label>
 						<input
 							required

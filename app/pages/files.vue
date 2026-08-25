@@ -80,7 +80,7 @@
 								<p class="bg-white px-1 rounded max-[750px]:hidden">
 									{{ file.mimeType }}
 								</p>
-								<p class="bg-white px-1 rounded">
+								<p class="bg-white px-1 rounded max-[400px]:hidden">
 									{{ parseDate(file.uploadTS) }}
 								</p>
 								<p class="bg-white px-1 rounded">

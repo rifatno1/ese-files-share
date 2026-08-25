@@ -1,5 +1,9 @@
 @import 'tailwindcss';
 
+@theme {
+	--breakpoint-*: initial;
+}
+
 @layer base {
 	input,
 	button,
