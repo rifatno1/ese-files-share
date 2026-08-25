@@ -3,7 +3,7 @@
 		<div
 			v-for="each in arr"
 			:key="each.key"
-			class="grid grid-cols-[1fr_auto] border-2 items-center gap-2 px-2 py-1 rounded shadow-md w-120 justify-between animate-[sideIn_8s_linear_forwards] bg-white"
+			class="grid grid-cols-[1fr_auto] border-2 items-center gap-2 px-2 py-1 rounded shadow-md w-[75dvw] max-w-120 justify-between animate-[sideIn_8s_linear_forwards] bg-white"
 			:class="
 				each.isError
 					? 'border-red-600 text-red-600'

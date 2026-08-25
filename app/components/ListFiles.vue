@@ -2,7 +2,7 @@
 	<div class="border-2 border-cyan-600 rounded-2xl">
 		<div
 			v-if="fileObjs.length"
-			class="p-4 grid gap-4 grid-cols-[1fr_auto_auto_auto]">
+			class="p-4 grid gap-4 grid-cols-[1fr_auto_auto_auto] max-[750px]:grid-cols-[1fr_auto_auto]">
 			<p class="col-span-full px-2 rounded-lg">
 				Selected files ({{ fileObjs.length }}):
 			</p>
@@ -23,7 +23,7 @@
 					:style="{ width: fileObj.progress + '%' }"></div>
 				<!-- background end -->
 				<p class="line-clamp-1">{{ fileObj.file.name }}</p>
-				<p class="line-clamp-1 break-all max-w-28">
+				<p class="line-clamp-1 break-all max-w-28 max-[750px]:hidden">
 					{{ fileObj.file.type || 'application/octet-stream' }}
 				</p>
 				<p class="line-clamp-1 break-all max-w-28">

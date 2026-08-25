@@ -1,9 +1,10 @@
 <template>
 	<div class="max-w-300 relative left-1/2 -translate-x-1/2">
 		<div class="m-4 grid gap-4">
-			<div class="flex justify-between">
+			<div
+				class="flex justify-between max-[450px]:flex-col max-[450px]:gap-y-2">
 				<label class="flex items-center gap-x-2">
-					<span>Sort by:</span>
+					<span class="max-[450px]:w-14">Sort by:</span>
 					<select
 						class="outline-none bg-cyan-400 px-2 py-1 rounded"
 						:disabled="pending"
@@ -25,7 +26,7 @@
 					</select>
 				</label>
 				<label class="flex items-center gap-x-2">
-					<span>Order:</span>
+					<span class="max-[450px]:w-14">Order:</span>
 					<select
 						class="outline-none bg-cyan-400 px-2 py-1 rounded"
 						:disabled="pending"
@@ -76,7 +77,9 @@
 								{{ file.originalName }}
 							</p>
 							<div class="flex gap-x-2 text-sm items-center">
-								<p class="bg-white px-1 rounded">{{ file.mimeType }}</p>
+								<p class="bg-white px-1 rounded max-[750px]:hidden">
+									{{ file.mimeType }}
+								</p>
 								<p class="bg-white px-1 rounded">
 									{{ parseDate(file.uploadTS) }}
 								</p>
@@ -93,10 +96,11 @@
 							</div>
 						</div>
 						<a
-							class="grid place-items-center h-full bg-cyan-400 px-2 rounded border-2 border-cyan-600"
+							class="flex items-center gap-2 h-full bg-cyan-400 px-2 rounded border-2 border-cyan-600"
 							download
 							:href="`/api/download_file?_id=${file._id}`">
-							Download
+							<IconDownload class="h-lh w-[1lh] max-[550px]:text-white" />
+							<span class="max-[550px]:hidden">Download</span>
 						</a>
 					</div>
 				</div>

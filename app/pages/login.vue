@@ -3,8 +3,9 @@
 		class="max-w-300 relative left-1/2 -translate-x-1/2 grid items-center justify-items-center">
 		<form
 			@submit.prevent="submit"
-			class="m-4 max-w-180 grid grid-cols-[40%_1fr] gap-4 border-2 border-cyan-600 rounded-2xl overflow-hidden">
-			<div class="m-2 overflow-hidden rounded-xl self-center">
+			class="m-4 w-[calc(100%-2rem)] max-w-180 grid grid-cols-[40%_1fr] gap-4 border-2 border-cyan-600 rounded-2xl overflow-hidden max-[650px]:grid-cols-1 max-[650px]:max-w-120">
+			<div
+				class="m-2 overflow-hidden rounded-xl self-center max-[650px]:hidden">
 				<img src="/logo/logo-512.png" alt="Website Logo" draggable="false" />
 			</div>
 			<div class="bg-cyan-300 grid items-center">

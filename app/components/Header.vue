@@ -9,7 +9,7 @@
 					ESE Files
 				</NuxtLink>
 			</h1>
-			<nav class="flex gap-4">
+			<nav class="flex gap-4 max-[550px]:gap-2">
 				<slot
 					v-if="
 						route.meta.auth?.type !== 'admin' &&
@@ -25,12 +25,16 @@
 					<NuxtLink
 						to="/upload"
 						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600">
-						Upload Files
+						<p>
+							<span>Upload</span> <span class="max-[450px]:hidden">Files</span>
+						</p>
 					</NuxtLink>
 					<NuxtLink
 						to="/files"
 						class="bg-white/50 px-2 py-1 rounded-lg border-2 border-cyan-600">
-						Browse Files
+						<p>
+							<span>Browse</span> <span class="max-[450px]:hidden">Files</span>
+						</p>
 					</NuxtLink>
 					<button
 						type="button"

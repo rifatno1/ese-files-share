@@ -1,15 +1,21 @@
 <template>
 	<div
-		class="bg-cyan-400 outline-4 m-1 outline-dashed rounded-2xl outline-cyan-600 w-full p-12 grid grid-cols-[auto_auto] gap-1 justify-center transition-[opacity_transform] relative select-none"
+		class="bg-cyan-400 outline-4 m-1 outline-dashed rounded-2xl outline-cyan-600 w-full p-12 grid grid-cols-[auto_auto] gap-1 justify-center transition-[opacity_transform] relative select-none max-[550px]:p-8"
 		:class="{ 'scale-102': isDragOver, 'opacity-70': busy }">
 		<figure class="w-full h-full aspect-square">
 			<IconDragDrop class="w-full h-full" />
 		</figure>
-		<p class="text-2xl font-semibold text-center">
+		<p class="text-2xl font-semibold text-center max-[550px]:hidden">
 			Click here to select files <br />
 			or <br />
 			Drag and drop files here
 		</p>
+		<p
+			class="text-2xl font-semibold text-center max-[550px]:text-lg hidden max-[550px]:block">
+			Select files or<br />
+			Drop files here
+		</p>
+
 		<div
 			class="absolute inset-0"
 			:class="[!busy ? 'cursor-pointer' : 'cursor-not-allowed']"
