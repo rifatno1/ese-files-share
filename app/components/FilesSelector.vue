@@ -1,6 +1,6 @@
 <template>
 	<div
-		class="bg-cyan-400 outline-4 m-1 outline-dashed rounded-2xl outline-cyan-600 w-full p-12 grid grid-cols-[auto_auto] gap-1 justify-center transition-[opacity_transform] relative select-none max-[550px]:p-8 max-[400px]:px-4"
+		class="bg-cyan-400 outline-4 m-1 outline-dashed rounded-2xl outline-cyan-600 w-full py-12 grid grid-cols-[auto_auto] gap-1 justify-center transition-[opacity_transform] relative select-none max-[550px]:py-8 max-[400px]:py-4"
 		:class="{ 'scale-102': isDragOver, 'opacity-70': busy }">
 		<figure class="w-full h-full aspect-square">
 			<IconDragDrop class="w-full h-full" />

@@ -56,7 +56,9 @@
 				<!-- end of delete button and spinner -->
 			</div>
 		</div>
-		<p v-else class="text-center text-gray-500 text-2xl py-12">
+		<p
+			v-else
+			class="text-center text-gray-500 text-2xl py-12 max-[550px]:text-lg max-[550px]:py-8 max-[400px]:py-4">
 			No files selected
 		</p>
 	</div>

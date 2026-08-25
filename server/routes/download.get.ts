@@ -1,17 +1,22 @@
 import { GetObjectCommand } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 
-const schema = z.strictObject({
-	_id: z.string().refine(id => mongo.ObjectId.isValid(id))
+const schema = z.object({
+	batch: z.string().min(4).max(6),
+	id: z.string().refine(id => mongo.ObjectId.isValid(id))
 })
 
 export default defineEventHandler(async event => {
 	const { req, res } = modifyH3(event)
 
 	try {
-		const authData = await auth(event)
-		if (!authData) return res.sendStatus(401)
-		if (authData.type !== 'batch') return res.sendStatus(403)
+		/**
+		 * Removed auth from downlaoding so users can directly share links and others can download files without logging in.
+		 */
+
+		// const authData = await auth(event)
+		// if (!authData) return res.sendStatus(401)
+		// if (authData.type !== 'batch') return res.sendStatus(403)
 
 		const { data: query, error: validationError } = schema.safeParse(
 			req.getQuery()
@@ -25,8 +30,8 @@ export default defineEventHandler(async event => {
 
 		const data = await mongo.dbs.files.findOne(
 			{
-				_id: new mongo.ObjectId(query._id),
-				batch: authData.batch
+				_id: new mongo.ObjectId(query.id),
+				batch: query.batch
 			},
 			{ projection: { key: 1, originalName: 1 } }
 		)

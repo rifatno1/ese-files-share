@@ -93,8 +93,9 @@ export default defineNuxtConfig({
 		workbox: {
 			globPatterns: ['**/*.{js,css,html,png,svg,jpg,ttf}'],
 			navigateFallback: '/?csr=1',
+			navigateFallbackDenylist: [/^\/download$/],
 			additionalManifestEntries: [
-				{ url: '/?csr=1', revision: new Date().getTime().toString() }
+				{ url: '/?csr=1', revision: Date.now().toString() }
 			],
 			cleanupOutdatedCaches: true
 		},

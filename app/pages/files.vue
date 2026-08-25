@@ -53,7 +53,7 @@
 			<p
 				v-if="pending"
 				class="text-xl font-semibold p-8 border-2 text-cyan-600 rounded-2xl text-center">
-				loading files...
+				Loading files...
 			</p>
 			<div
 				v-else-if="!got?.data.files.length"
@@ -98,7 +98,7 @@
 						<a
 							class="flex items-center gap-2 h-full bg-cyan-400 px-2 rounded border-2 border-cyan-600"
 							download
-							:href="`/api/download_file?_id=${file._id}`">
+							:href="`/download?batch=${route.meta.auth!.type === 'batch' && route.meta.auth!.batch}&id=${file._id}`">
 							<IconDownload class="h-lh w-[1lh] max-[550px]:text-white" />
 							<span class="max-[550px]:hidden">Download</span>
 						</a>
