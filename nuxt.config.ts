@@ -39,7 +39,12 @@ export default defineNuxtConfig({
 				{ property: 'og:site:name', content: title },
 				{ property: 'og:type', content: 'website' },
 				{ property: 'og:title', content: title },
-				{ property: 'og:description', content: description }
+				{ property: 'og:description', content: description },
+				// google site verification
+				{
+					name: 'google-site-verification',
+					content: 'KQErkmXwGSoq_I8Rikbo_0cQFVjEbXSYE2sl_l-sMAo'
+				}
 			],
 			link: [
 				{
