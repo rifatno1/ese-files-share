@@ -48,8 +48,10 @@ export type MongoAdminsType = {
 
 export type MongoRecycleBinType = MongoFilesType & {
 	deletionTS: number
+	expiryTS: number
 }
 
 export type MongoCreatedLinksType = Omit<MongoFilesType, 'uploadTS'> & {
+	creationTS: number
 	expiryTS: number
 }

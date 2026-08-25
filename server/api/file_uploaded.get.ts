@@ -22,7 +22,6 @@ export default defineEventHandler(async event => {
 			})
 		}
 
-		const currentTime = Date.now()
 		const data = await mongo.dbs.createdLinks.findOneAndDelete({
 			_id: new mongo.ObjectId(query._id),
 			batch: authData.batch
@@ -50,7 +49,7 @@ export default defineEventHandler(async event => {
 			originalName: data.originalName,
 			mimeType: data.mimeType,
 			size: data.size,
-			uploadTS: currentTime
+			uploadTS: Date.now()
 		})
 
 		return res.send({ status: 'success' })

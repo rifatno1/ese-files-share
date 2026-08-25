@@ -43,9 +43,11 @@ export default defineEventHandler(async event => {
 			})
 		)
 
+		const timestamp = Date.now()
 		await mongo.dbs.recycleBin.insertOne({
 			...data,
-			deletionTS: Date.now()
+			deletionTS: timestamp,
+			expiryTS: timestamp + (GP.RECYCLE_BIN_FILE_AGE + GP.TIME_BUFFER) * 1000
 		})
 
 		return res.send({ status: 'success' })

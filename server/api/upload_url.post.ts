@@ -40,6 +40,7 @@ export default defineEventHandler(async event => {
 		})
 
 		const _id = new mongo.ObjectId()
+		const timestamp = Date.now()
 		await mongo.dbs.createdLinks.insertOne({
 			_id,
 			key,
@@ -47,7 +48,8 @@ export default defineEventHandler(async event => {
 			originalName: body.filename,
 			mimeType: body.contentType,
 			size: body.fileSize,
-			expiryTS: Date.now() + (GP.FILE_UPLOAD_URL_AGE + GP.TIME_BUFFER) * 1000
+			creationTS: timestamp,
+			expiryTS: timestamp + (GP.FILE_UPLOAD_URL_AGE + GP.TIME_BUFFER) * 1000
 		})
 
 		return res.send({ status: 'success', data: { url, fields, _id } })
