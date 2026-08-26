@@ -1,3 +1,7 @@
+<template>
+	<div></div>
+</template>
+
 <script setup lang="ts">
 	const route = useRoute()
 	if (route.meta.auth?.type === 'admin') {

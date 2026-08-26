@@ -16,7 +16,7 @@ export default defineEventHandler(async ev => {
 	}
 
 	/**
-	 * try to connect to server on any request made to any route starting with /api
+	 * try to connect to server on any request to /api or /download and run tasks
 	 * if fails send 500 error
 	 */
 	if (
@@ -24,11 +24,23 @@ export default defineEventHandler(async ev => {
 		url.pathname.startsWith('/api/') ||
 		url.pathname === '/download'
 	) {
-		if (mongo.client) return
-		await mongo.init()
-		if (!mongo.client) {
-			setResponseStatus(ev, 500)
-			return send(ev)
+		// check if connected to mongo
+		if (mongo.client) {
+			await mongoAutoTasks()
+			return
 		}
+
+		// not connected to mongo, try to connect
+		await mongo.init()
+
+		// rechek if connected to mongo
+		if (mongo.client) {
+			await mongoAutoTasks()
+			return
+		}
+
+		// still not connected to mongo, send 500 error
+		setResponseStatus(ev, 500)
+		return send(ev)
 	}
 })

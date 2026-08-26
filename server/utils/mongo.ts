@@ -1,4 +1,4 @@
-import { MongoClient, ObjectId } from 'mongodb'
+import { Document, MongoClient, ObjectId } from 'mongodb'
 
 class dbs {
 	static get files() {
@@ -25,6 +25,9 @@ class dbs {
 		return mongo
 			.client!.db(GP.DB_AND_BUCKET_NAME)
 			.collection<MongoRecycleBinType>('recycle_bin')
+	}
+	static others<T extends Document>() {
+		return mongo.client!.db(GP.DB_AND_BUCKET_NAME).collection<T>('others')
 	}
 }
 

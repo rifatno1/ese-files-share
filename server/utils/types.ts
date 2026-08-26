@@ -55,3 +55,8 @@ export type MongoCreatedLinksType = Omit<MongoFilesType, 'uploadTS'> & {
 	creationTS: number
 	expiryTS: number
 }
+
+export type MongoOthersType_AutomaticTasks = {
+	_id: 'automatic-tasks'
+	lastRunTS: number | null
+}
