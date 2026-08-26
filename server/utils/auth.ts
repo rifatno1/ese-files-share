@@ -67,9 +67,7 @@ export default async function (
 		const parsedTokenS = (
 			await aesDecrypt(TokenS, process.env.COOKIE_PRIVATE_KEY!)
 		).split('||')
-		const parsedTokenP = (
-			await aesDecrypt(TokenP, process.env.VITE_COOKIE_PUBLIC_KEY!)
-		).split('||')
+		const parsedTokenP = Buffer.from(TokenP, 'base64').toString().split('||')
 		if (
 			parsedTokenS[0] !== parsedTokenP[0] ||
 			parsedTokenS[1] !== parsedTokenP[1] ||

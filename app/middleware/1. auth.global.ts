@@ -17,7 +17,7 @@ type AuthDataType =
 			batch: string
 	  }
 
-async function getAuthData(): Promise<AuthDataType> {
+function getAuthData(): AuthDataType {
 	const TokenS = useCookie('TokenS').value?.split('.')[0]
 	const TokenP = useCookie('TokenP').value?.split('.')[0]
 	const Stay = useCookie('Stay').value?.split('.')[0]
@@ -28,9 +28,7 @@ async function getAuthData(): Promise<AuthDataType> {
 	}
 
 	try {
-		const [type, access, username_batch] = (
-			await aesDecrypt(TokenP, import.meta.env.VITE_COOKIE_PUBLIC_KEY)
-		).split('||')
+		const [type, access, username_batch] = atob(TokenP).split('||')
 
 		if (!type || !access || !username_batch) {
 			deleteAuthCookies()
@@ -53,7 +51,7 @@ async function getAuthData(): Promise<AuthDataType> {
 	}
 }
 
-export default defineNuxtRouteMiddleware(async to => {
-	const authData = await getAuthData()
+export default defineNuxtRouteMiddleware(to => {
+	const authData = getAuthData()
 	to.meta.auth = authData
 })
