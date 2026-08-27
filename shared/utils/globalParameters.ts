@@ -1,5 +1,5 @@
 export const GP = {
-	MAX_FILE_SIZE: 1024 * 1024 * 1024,
+	MAX_FILE_SIZE: 4 * 1024 * 1024 * 1024, // maximum file size in bytes (4 GB)
 	MAX_FILE_NAME_LENGTH: 512,
 	MAX_FILE_CONTENT_TYPE_LENGTH: 256,
 	FILE_UPLOAD_URL_AGE: 86400, // 24 hours in seconds

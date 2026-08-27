@@ -26,7 +26,7 @@
 							type="text"
 							id="batch"
 							class="bg-white py-0.5 px-1 rounded-md outline-cyan-600"
-							placeholder="Enter Batch (All Capital Letters)" />
+							placeholder="Enter Batch" />
 						<label for="password">Password:</label>
 						<input
 							required
