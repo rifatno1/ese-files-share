@@ -19,11 +19,7 @@ export default defineEventHandler(async ev => {
 	 * try to connect to server on any request to /api or /download and run tasks
 	 * if fails send 500 error
 	 */
-	if (
-		url.pathname === '/api' ||
-		url.pathname.startsWith('/api/') ||
-		url.pathname === '/download'
-	) {
+	if (url.pathname.startsWith('/api/') || url.pathname === '/download') {
 		// check if connected to mongo
 		if (mongo.client) {
 			await mongoAutoTasks()
