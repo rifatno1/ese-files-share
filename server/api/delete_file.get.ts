@@ -50,6 +50,16 @@ export default defineEventHandler(async event => {
 			expiryTS: timestamp + (GP.RECYCLE_BIN_FILE_AGE + GP.TIME_BUFFER) * 1000
 		})
 
+		await sendTelegramMessage({
+			text: [
+				`File moved to recycle bin: *${escapeTelegramMessage(data.originalName)}*`,
+				`Batch: *${escapeTelegramMessage(authData.batch)}*`,
+				`Deletion Timestamp: *${escapeTelegramMessage(new Date(timestamp).toISOString())}*`,
+				`Expiry Timestamp: *${escapeTelegramMessage(new Date(timestamp + (GP.RECYCLE_BIN_FILE_AGE + GP.TIME_BUFFER) * 1000).toISOString())}*`
+			].join('\n'),
+			parse_mode: 'MarkdownV2'
+		})
+
 		return res.send({ status: 'success' })
 	} catch (e) {
 		console.error(e)

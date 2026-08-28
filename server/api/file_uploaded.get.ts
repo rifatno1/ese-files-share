@@ -1,4 +1,4 @@
-import { HeadObjectCommand } from '@aws-sdk/client-s3'
+import { DeleteObjectCommand, HeadObjectCommand } from '@aws-sdk/client-s3'
 
 const schema = z.strictObject({
 	_id: z.string().refine(id => mongo.ObjectId.isValid(id))
@@ -39,9 +39,16 @@ export default defineEventHandler(async event => {
 			fileInfo.ContentLength !== data.size ||
 			fileInfo.ContentType !== data.mimeType
 		) {
+			await s3.send(
+				new DeleteObjectCommand({
+					Bucket: GP.DB_AND_BUCKET_NAME,
+					Key: data.key
+				})
+			)
 			throw new Error('File metadata does not match')
 		}
 
+		const currentTime = Date.now()
 		await mongo.dbs.files.insertOne({
 			_id: new mongo.ObjectId(),
 			key: data.key,
@@ -49,7 +56,16 @@ export default defineEventHandler(async event => {
 			originalName: data.originalName,
 			mimeType: data.mimeType,
 			size: data.size,
-			uploadTS: Date.now()
+			uploadTS: currentTime
+		})
+
+		await sendTelegramMessage({
+			text: [
+				`File Uploaded: *${escapeTelegramMessage(data.originalName)}*`,
+				`Batch: *${escapeTelegramMessage(authData.batch)}*`,
+				`Upload Timestamp: *${escapeTelegramMessage(new Date(currentTime).toISOString())}*`
+			].join('\n'),
+			parse_mode: 'MarkdownV2'
 		})
 
 		return res.send({ status: 'success' })

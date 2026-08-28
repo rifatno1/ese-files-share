@@ -1,38 +1,66 @@
 import { DeleteObjectCommand } from '@aws-sdk/client-s3'
+import { ObjectId } from 'mongodb'
 
 let lastRunTimestamp = 0
 
 async function deleteExpiredLinks(currentTimestamp: number) {
-	const docs = await mongo.dbs.createdLinks
-		.find({ expiryTS: { $lte: currentTimestamp } }, { projection: { _id: 1 } })
-		.toArray()
+	const data = await mongo.dbs.createdLinks.deleteMany({
+		expiryTS: { $lte: currentTimestamp }
+	})
 
-	const promises = docs.map(doc =>
-		mongo.dbs.createdLinks.deleteOne({ _id: doc._id })
-	)
-
-	await Promise.all(promises)
+	if (data.deletedCount) {
+		await sendTelegramMessage({
+			text: [
+				`Deleted *${data.deletedCount}* Expired Links`,
+				`Timestamp: *${escapeTelegramMessage(new Date().toISOString())}*`
+			].join('\n'),
+			parse_mode: 'MarkdownV2'
+		})
+	}
 }
 
 async function deleteExpiredRecycleBinFiles(currentTimestamp: number) {
 	const docs = await mongo.dbs.recycleBin
 		.find(
 			{ expiryTS: { $lte: currentTimestamp } },
-			{ projection: { _id: 1, key: 1 } }
+			{ projection: { _id: 1, key: 1, originalName: 1 } }
 		)
 		.toArray()
 
-	const promises = docs.map(async doc => {
-		await s3.send(
+	const promises = docs.map(doc =>
+		s3.send(
 			new DeleteObjectCommand({
 				Bucket: GP.DB_AND_BUCKET_NAME,
 				Key: doc.key
 			})
 		)
-		await mongo.dbs.recycleBin.deleteOne({ _id: doc._id })
+	)
+
+	const result = await Promise.allSettled(promises)
+	const deletedIds: ObjectId[] = []
+	result.forEach((res, index) => {
+		if (res.status !== 'fulfilled') return
+		deletedIds.push(docs[index]!._id)
 	})
 
-	await Promise.all(promises)
+	const data = await mongo.dbs.recycleBin.deleteMany({
+		_id: { $in: deletedIds }
+	})
+
+	if (data.deletedCount) {
+		await sendTelegramMessage({
+			text: [
+				`Deleted *${data.deletedCount}* files from Recycle Bin`,
+				`Files: ${deletedIds.map(id => `*${escapeTelegramMessage(docs.find(doc => doc._id.equals(id))!.originalName)}*`).join(', ')}`,
+				`Timestamp: *${escapeTelegramMessage(new Date().toISOString())}*`
+			].join('\n'),
+			parse_mode: 'MarkdownV2'
+		})
+	}
+
+	if (deletedIds.length !== docs.length) {
+		throw new Error(`Failed to delete ${docs.length - deletedIds.length} files`)
+	}
 }
 
 export default async function () {
@@ -52,9 +80,7 @@ export default async function () {
 	try {
 		const got = await mongo.dbs
 			.others<MongoOthersType_AutomaticTasks>()
-			.findOne({
-				_id: 'automatic-tasks'
-			})
+			.findOne({ _id: 'automatic-tasks' })
 		if (
 			got?.lastRunTS &&
 			got.lastRunTS >= currentTimestamp - GP.AUTOMATIC_TASKS_INTERVAL * 1000
@@ -79,8 +105,7 @@ export default async function () {
 
 		console.info('Automatic tasks completed successfully.')
 	} catch (error) {
-		console.info('Automatic tasks errored.')
-		console.error(error)
+		console.error('Automatic tasks errored.', error)
 		lastRunTimestamp = 0
 	}
 }
