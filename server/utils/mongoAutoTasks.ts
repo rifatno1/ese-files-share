@@ -23,7 +23,7 @@ async function deleteExpiredRecycleBinFiles(currentTimestamp: number) {
 	const docs = await mongo.dbs.recycleBin
 		.find(
 			{ expiryTS: { $lte: currentTimestamp } },
-			{ projection: { _id: 1, key: 1, originalName: 1 } }
+			{ projection: { _id: 1, key: 1, originalName: 1, size: 1 } }
 		)
 		.toArray()
 
@@ -51,7 +51,12 @@ async function deleteExpiredRecycleBinFiles(currentTimestamp: number) {
 		await sendTelegramMessage({
 			text: [
 				`Deleted *${data.deletedCount}* files from Recycle Bin`,
-				`Files: ${deletedIds.map(id => `*${escapeTelegramMessage(docs.find(doc => doc._id.equals(id))!.originalName)}*`).join(', ')}`,
+				`Files: ${deletedIds
+					.map(_id => {
+						const doc = docs.find(d => d._id.equals(_id))!
+						return `*${escapeTelegramMessage(doc.originalName + ' ' + convertBytesToReadableSize(doc.size))}*`
+					})
+					.join(', ')}`,
 				`Timestamp: *${escapeTelegramMessage(new Date().toISOString())}*`
 			].join('\n'),
 			parse_mode: 'MarkdownV2'

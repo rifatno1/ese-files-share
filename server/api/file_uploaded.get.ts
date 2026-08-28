@@ -62,6 +62,7 @@ export default defineEventHandler(async event => {
 		await sendTelegramMessage({
 			text: [
 				`File Uploaded: *${escapeTelegramMessage(data.originalName)}*`,
+				`Size: *${escapeTelegramMessage(convertBytesToReadableSize(data.size))}*`,
 				`Batch: *${escapeTelegramMessage(authData.batch)}*`,
 				`Upload Timestamp: *${escapeTelegramMessage(new Date(currentTime).toISOString())}*`
 			].join('\n'),
