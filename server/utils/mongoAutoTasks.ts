@@ -54,7 +54,7 @@ async function deleteExpiredRecycleBinFiles(currentTimestamp: number) {
 				`Files: ${deletedIds
 					.map(_id => {
 						const doc = docs.find(d => d._id.equals(_id))!
-						return `*${escapeTelegramMessage(doc.originalName + ' ' + convertBytesToReadableSize(doc.size))}*`
+						return `*${escapeTelegramMessage(doc.originalName + ' [' + convertBytesToReadableSize(doc.size) + ']')}*`
 					})
 					.join(', ')}`,
 				`Timestamp: *${escapeTelegramMessage(new Date().toISOString())}*`
