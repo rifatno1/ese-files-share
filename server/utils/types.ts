@@ -47,6 +47,7 @@ export type MongoAdminsType = {
 }
 
 export type MongoRecycleBinType = MongoFilesType & {
+	binKey: string
 	deletionTS: number
 	expiryTS: number
 }

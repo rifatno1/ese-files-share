@@ -11,5 +11,6 @@ export const GP = {
 	FILES_PER_PAGE: 25,
 	COOKIE_MAX_AGE: 86400 * 30, // 30 days in seconds
 	MAX_TOKEN_AGE: 120, // 2 minutes in seconds
-	AUTOMATIC_TASKS_INTERVAL: 6 * 3600 // 6 hour in seconds
+	AUTOMATIC_TASKS_INTERVAL: 6 * 3600, // 6 hour in seconds
+	RECYCLE_BIN_KEY: 'recycle_bin'
 }

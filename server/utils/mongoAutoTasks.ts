@@ -23,7 +23,7 @@ async function deleteExpiredRecycleBinFiles(currentTimestamp: number) {
 	const docs = await mongo.dbs.recycleBin
 		.find(
 			{ expiryTS: { $lte: currentTimestamp } },
-			{ projection: { _id: 1, key: 1, originalName: 1, size: 1, batch: 1 } }
+			{ projection: { _id: 1, binKey: 1, originalName: 1, size: 1, batch: 1 } }
 		)
 		.toArray()
 
@@ -31,17 +31,16 @@ async function deleteExpiredRecycleBinFiles(currentTimestamp: number) {
 		s3.send(
 			new DeleteObjectCommand({
 				Bucket: GP.DB_AND_BUCKET_NAME,
-				Key: doc.key
+				Key: doc.binKey
 			})
 		)
 	)
 
 	const result = await Promise.allSettled(promises)
-	const deletedIds: ObjectId[] = []
-	result.forEach((res, index) => {
-		if (res.status !== 'fulfilled') return
-		deletedIds.push(docs[index]!._id)
-	})
+	const deletedIds = result.reduce<ObjectId[]>((acc, res, index) => {
+		if (res.status === 'fulfilled') acc.push(docs[index]!._id)
+		return acc
+	}, [])
 
 	const data = await mongo.dbs.recycleBin.deleteMany({
 		_id: { $in: deletedIds }

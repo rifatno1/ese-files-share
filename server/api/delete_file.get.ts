@@ -28,11 +28,13 @@ export default defineEventHandler(async event => {
 		})
 		if (!data) return res.send({ status: 'success' })
 
+		const binKey = `${GP.RECYCLE_BIN_KEY}/${data.key}`
 		await s3.send(
 			new CopyObjectCommand({
 				Bucket: GP.DB_AND_BUCKET_NAME,
+				// CopySource must be URL encoded, different from Key
 				CopySource: `${GP.DB_AND_BUCKET_NAME}/${data.key.split('/').map(encodeURIComponent).join('/')}`,
-				Key: `recycle_bin/${data.key}`
+				Key: binKey
 			})
 		)
 
@@ -46,6 +48,7 @@ export default defineEventHandler(async event => {
 		const timestamp = Date.now()
 		await mongo.dbs.recycleBin.insertOne({
 			...data,
+			binKey: binKey,
 			deletionTS: timestamp,
 			expiryTS: timestamp + (GP.RECYCLE_BIN_FILE_AGE + GP.TIME_BUFFER) * 1000
 		})
