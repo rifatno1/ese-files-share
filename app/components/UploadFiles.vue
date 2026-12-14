@@ -28,7 +28,7 @@
 		// get url and fields for upload
 		const uploadOptions: {
 			status: 'success'
-			data: { url: string; fields: Record<string, any>; _id: string }
+			data: { url: string; _id: string }
 		} = await $fetch('/api/upload_url', {
 			method: 'POST',
 			body: {
@@ -44,17 +44,14 @@
 			})
 		}
 
-		// prepare form data for upload
-		const formData = new FormData()
-		Object.entries(uploadOptions.data.fields).forEach(([key, value]) => {
-			formData.append(key, value)
-		})
-		formData.append('file', fileObj.file)
-
 		// upload file using XMLHttpRequest to track progress
 		await new Promise((resolve, reject) => {
 			const xhr = new XMLHttpRequest()
-			xhr.open('POST', uploadOptions.data.url)
+			xhr.open('PUT', uploadOptions.data.url)
+			xhr.setRequestHeader(
+				'Content-Type',
+				fileObj.file.type || 'application/octet-stream'
+			)
 			xhr.upload.onprogress = (event: ProgressEvent) => {
 				if (event.lengthComputable) {
 					const progress = Math.trunc((event.loaded / event.total) * 100)
@@ -76,7 +73,7 @@
 					)
 				}
 			}
-			xhr.send(formData)
+			xhr.send(fileObj.file)
 		})
 
 		const fileUploadedResponse: { status: 'success' } = await $fetch(

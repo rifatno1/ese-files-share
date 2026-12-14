@@ -1,4 +1,5 @@
-import { createPresignedPost } from '@aws-sdk/s3-presigned-post'
+import { PutObjectCommand } from '@aws-sdk/client-s3'
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { randomUUID } from 'node:crypto'
 
 const schema = z.strictObject({
@@ -26,17 +27,16 @@ export default defineEventHandler(async event => {
 		}
 
 		const key = `${authData.batch}/${randomUUID()}`
-		const { url, fields } = await createPresignedPost(s3, {
+		const command = new PutObjectCommand({
 			Bucket: GP.DB_AND_BUCKET_NAME,
 			Key: key,
-			Fields: {
-				'Content-Type': body.contentType
-			},
-			Expires: GP.FILE_UPLOAD_URL_AGE,
-			Conditions: [
-				['content-length-range', body.fileSize, body.fileSize],
-				['eq', '$Content-Type', body.contentType]
-			]
+			ContentType: body.contentType,
+			ContentLength: body.fileSize
+		})
+
+		const url = await getSignedUrl(s3, command, {
+			expiresIn: GP.FILE_UPLOAD_URL_AGE,
+			signableHeaders: new Set(['content-type'])
 		})
 
 		const _id = new mongo.ObjectId()
@@ -52,7 +52,7 @@ export default defineEventHandler(async event => {
 			expiryTS: timestamp + (GP.FILE_UPLOAD_URL_AGE + GP.TIME_BUFFER) * 1000
 		})
 
-		return res.send({ status: 'success', data: { url, fields, _id } })
+		return res.send({ status: 'success', data: { url, _id } })
 	} catch (e) {
 		console.error(e)
 		return res.sendStatus(500)
