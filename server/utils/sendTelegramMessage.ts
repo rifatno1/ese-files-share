@@ -23,7 +23,7 @@ export default async (obj: {
 				throw new Error(`Telegram API error: ${got.status} ${got.statusText}`)
 			}
 			throw new Error(
-				`Telegram API error: ${got.status} ${got.statusText}\n${await got.text()}`
+				`Telegram API error: ${got.status} ${got.statusText}\n${body}`
 			)
 		}
 	} catch (e) {
