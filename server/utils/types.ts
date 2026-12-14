@@ -50,6 +50,7 @@ export type MongoRecycleBinType = MongoFilesType & {
 	binKey: string
 	deletionTS: number
 	expiryTS: number
+	errored?: true
 }
 
 export type MongoCreatedLinksType = Omit<MongoFilesType, 'uploadTS'> & {

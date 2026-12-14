@@ -1,5 +1,4 @@
 import { DeleteObjectCommand } from '@aws-sdk/client-s3'
-import { ObjectId } from 'mongodb'
 
 let lastRunTimestamp = 0
 
@@ -22,7 +21,7 @@ async function deleteExpiredLinks(currentTimestamp: number) {
 async function deleteExpiredRecycleBinFiles(currentTimestamp: number) {
 	const docs = await mongo.dbs.recycleBin
 		.find(
-			{ expiryTS: { $lte: currentTimestamp } },
+			{ expiryTS: { $lte: currentTimestamp }, errored: { $ne: true } },
 			{ projection: { _id: 1, binKey: 1, originalName: 1, size: 1, batch: 1 } }
 		)
 		.toArray()
@@ -36,23 +35,24 @@ async function deleteExpiredRecycleBinFiles(currentTimestamp: number) {
 		)
 	)
 
-	const result = await Promise.allSettled(promises)
-	const deletedIds = result.reduce<ObjectId[]>((acc, res, index) => {
-		if (res.status === 'fulfilled') acc.push(docs[index]!._id)
-		return acc
-	}, [])
+	const deleteSuccess: (typeof docs)[0][] = []
+	const deleteFailed: (typeof docs)[0][] = []
 
-	const data = await mongo.dbs.recycleBin.deleteMany({
-		_id: { $in: deletedIds }
+	;(await Promise.allSettled(promises)).forEach((res, index) => {
+		if (res.status === 'fulfilled') deleteSuccess.push(docs[index]!)
+		else deleteFailed.push(docs[index]!)
 	})
 
-	if (data.deletedCount) {
+	await mongo.dbs.recycleBin.deleteMany({
+		_id: { $in: deleteSuccess.map(doc => doc._id) }
+	})
+
+	if (deleteSuccess.length) {
 		await sendTelegramMessage({
 			text: [
-				`Deleted *${data.deletedCount}* files from Recycle Bin`,
-				`Files: ${deletedIds
-					.map(_id => {
-						const doc = docs.find(d => d._id.equals(_id))!
+				`Deleted *${deleteSuccess.length}* files from Recycle Bin`,
+				`Files: ${deleteSuccess
+					.map(doc => {
 						return `\n*${escapeTelegramMessage(`${doc.originalName} [${convertBytesToReadableSize(doc.size)}] [${doc.batch}]`)}*`
 					})
 					.join(',')}`,
@@ -62,8 +62,25 @@ async function deleteExpiredRecycleBinFiles(currentTimestamp: number) {
 		})
 	}
 
-	if (deletedIds.length !== docs.length) {
-		throw new Error(`Failed to delete ${docs.length - deletedIds.length} files`)
+	if (deleteFailed.length) {
+		await mongo.dbs.recycleBin.updateMany(
+			{ _id: { $in: deleteFailed.map(doc => doc._id) } },
+			{ $set: { errored: true } }
+		)
+
+		await sendTelegramMessage({
+			text: [
+				`Failed to deleted *${deleteFailed.length}* files from Recycle Bin`,
+				`Files: ${deleteFailed
+					.map(doc => {
+						return `\n*${escapeTelegramMessage(`${doc.originalName} [${convertBytesToReadableSize(doc.size)}] [${doc.batch}]`)}*`
+					})
+					.join(',')}`,
+				`These file entried have been marked as errored and will not be retried until manually fixed.`,
+				`Timestamp: *${escapeTelegramMessage(new Date().toISOString())}*`
+			].join('\n'),
+			parse_mode: 'MarkdownV2'
+		})
 	}
 }
 
