@@ -25,6 +25,8 @@
 	})
 
 	async function uploadIndividualFile(fileObj: FileObjectType) {
+		const contentType = fileObj.file.type || 'application/octet-stream'
+
 		// get url and fields for upload
 		const uploadOptions: {
 			status: 'success'
@@ -33,7 +35,7 @@
 			method: 'POST',
 			body: {
 				filename: fileObj.file.name,
-				contentType: fileObj.file.type || 'application/octet-stream',
+				contentType: contentType,
 				fileSize: fileObj.file.size
 			}
 		})
@@ -48,10 +50,7 @@
 		await new Promise((resolve, reject) => {
 			const xhr = new XMLHttpRequest()
 			xhr.open('PUT', uploadOptions.data.url)
-			xhr.setRequestHeader(
-				'Content-Type',
-				fileObj.file.type || 'application/octet-stream'
-			)
+			xhr.setRequestHeader('Content-Type', contentType)
 			xhr.upload.onprogress = (event: ProgressEvent) => {
 				if (event.lengthComputable) {
 					const progress = Math.trunc((event.loaded / event.total) * 100)
